@@ -1,0 +1,334 @@
+:root {
+  --black-color: #222;
+  --grey-color: #555;
+  --light-grey-color: #707070;
+  --red-color: rgb(187, 0, 0);
+  --red-color-transparent: rgb(187, 0, 0, 0.1);
+  --red-color-transparent-more: rgb(187, 0, 0, 0.08);
+}
+
+/* Visible with overscroll effect */
+html {
+  background-color: var(--red-color-transparent-more);
+}
+
+/* The page */
+body {
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  position: relative;
+  background-color: white;
+  color: var(--black-color);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+@media screen and (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+}
+/* Background pattern, only loaded where the viewport is wide enough for it to
+show: wider than .wrapper's max-width plus its white border on both sides */
+@media screen and (min-width: calc(966px + 2 * 0.8rem)) {
+  body {
+    background-image: url("../images/topography.svg");
+  }
+}
+
+/* Add more line height to text elements */
+p,
+li {
+  line-height: 1.365;
+}
+
+/* Use lighter font-weight for headings and bold text */
+h1,
+h2,
+h3,
+strong {
+  font-weight: 600;
+}
+
+/* The box giving the maximum width. If its max-width or white border changes,
+update the background pattern's media query to match */
+.wrapper {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  max-width: 966px;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0.5rem;
+  box-shadow: /* non padding border */
+    0 0 0 0.8rem white,
+    0 0 0 0.9rem var(--red-color-transparent);
+}
+
+/* The main page content */
+main {
+  flex: 1;
+}
+
+/* The main title */
+h1 {
+  margin-top: 0;
+  font-size: 96px;
+  margin-left: -0.05em;
+  margin-bottom: -0.05em;
+  line-height: 1;
+}
+@media screen and (max-width: 640px) {
+  h1 {
+    font-size: max(49px, 13vw);
+  }
+}
+
+/* Tweak the indentation and padding of lists */
+ul {
+  padding-left: 1em;
+  list-style-type: square;
+  margin-top: 0.769em;
+  margin-bottom: 0.769em;
+}
+li + li {
+  margin-top: 0.3em;
+}
+@media screen {
+  .toggleable > ul > li > ul {
+    margin-top: 0.6em;
+  }
+}
+@media screen and (min-width: 641px) {
+  /* Add a touch more spacing between jobs on non-mobile screens */
+  #work_experience .toggleable > ul > li:nth-child(n + 2) {
+    margin-top: 1em;
+  }
+}
+@media print {
+  ul {
+    margin-top: 0.469em;
+    margin-bottom: 0.469em;
+  }
+}
+
+/* Unstyled buttons */
+button.unstyled {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  border-style: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.9375rem;
+}
+
+/* No line breaks */
+.nobreak {
+  white-space: nowrap;
+}
+
+/* Expand and collapse all buttons */
+button#toggle-all {
+  color: var(--red-color);
+  display: block;
+}
+@media print {
+  button#toggle-all {
+    display: none;
+  }
+}
+
+/* Collapsible sections */
+summary {
+  display: block; /* Removes the default disclosure triangle */
+}
+/* Same, for older versions of Safari */
+summary::-webkit-details-marker {
+  display: none;
+}
+@media screen {
+  summary {
+    cursor: pointer;
+  }
+  summary h2::before {
+    display: inline;
+    content: "+";
+    margin-right: 0.4em;
+    color: var(--grey-color);
+    font-weight: normal;
+  }
+  details[open] > summary h2::before {
+    content: "−";
+  }
+  /* Closed content stops the heading's bottom margin from merging with the
+   * next heading's top margin, which would double the gap */
+  details:not([open]) > summary h2 {
+    margin-bottom: 0;
+  }
+  /* Show focus on the +/- marker rather than the whole row */
+  summary:focus {
+    outline: none;
+  }
+  summary:focus-visible h2::before {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}
+@media print {
+  /* Print collapsed sections too */
+  details::details-content {
+    content-visibility: visible;
+  }
+}
+/* List without bullet points or padding */
+ul.plain {
+  padding-left: 0;
+  list-style-type: none;
+}
+
+/* Contact list */
+.contact-list {
+  margin-top: 0;
+  list-style-type: none;
+  padding-left: 0;
+}
+@media screen and (max-width: 640px) {
+  .contact-list li:first-child {
+    margin-top: 0.385em;
+  }
+}
+@media print, (min-width: 641px) {
+  .contact-list {
+    display: flex;
+    gap: 2rem;
+    align-items: baseline;
+  }
+}
+.contact-list a {
+  color: inherit;
+  text-decoration: inherit;
+}
+.contact-list svg {
+  width: 2rem;
+  height: auto;
+  vertical-align: middle;
+  margin-right: 0.5em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+}
+.contact-list svg path {
+  fill: var(--red-color);
+}
+
+/* Dates aligned to the right and hidden at narrower viewports */
+span.date {
+  float: right;
+  clear: right;
+  margin-left: 1em;
+  font-weight: 600;
+}
+@media screen and (max-width: 640px) {
+  span.date {
+    float: none;
+    margin: 0;
+  }
+  span.date::after {
+    display: inline;
+    content: ": ";
+  }
+}
+
+/* Use equal-width digits so that the project names after each year line up */
+#projects time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Indent the toggleable bits on wide screens */
+.toggleable {
+  margin-left: 0.3em;
+}
+@media print, screen and (max-width: 1030px) {
+  .toggleable {
+    margin-left: 0;
+  }
+}
+
+/* Fancy TeX typesetting from http://stackoverflow.com/a/8160532/496046 */
+.latex sub,
+.latex sup {
+  text-transform: uppercase;
+}
+
+.latex sub {
+  font-size: 1em;
+  vertical-align: -0.5ex;
+  margin-left: -0.1667em;
+  margin-right: -0.125em;
+  bottom: 0;
+}
+
+.latex sup {
+  font-size: 0.85em;
+  vertical-align: 0.15em;
+  margin-left: -0.36em;
+  margin-right: -0.15em;
+  top: 0;
+}
+
+/* Employment history */
+.position-div {
+  padding-top: 0.05em;
+}
+@media screen {
+  .position-div {
+    font-style: italic;
+  }
+}
+
+/* Footer */
+footer {
+  font-size: 0.875rem;
+  color: var(--light-grey-color);
+  padding: 2.25rem 0 1rem;
+}
+@media print {
+  footer {
+    display: none;
+  }
+}
+
+/* Print specific enhancements */
+@media print {
+  /* Don't print the overscroll colour or the border around the page */
+  html {
+    background: none;
+  }
+  .wrapper {
+    box-shadow: none;
+  }
+  /* Use smaller text on paper */
+  body {
+    font-size: 10.5pt;
+  }
+  h1 {
+    font-size: 48pt;
+  }
+  /* Keep headings on the same page as what follows them */
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  /* Add an underline to headings */
+  h2 {
+    border-bottom: 2.69px solid black;
+  }
+
+  /* Show links as if they're normal text in print mode */
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+}
